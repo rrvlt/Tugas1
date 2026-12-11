@@ -5,7 +5,7 @@ use App\Services\KrsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
-use Tests\TestCase;
+use Tests\AcademicTestCase as TestCase;
 class DatabaseEngineeringTest extends TestCase {
     use RefreshDatabase;
     private function data(): array {

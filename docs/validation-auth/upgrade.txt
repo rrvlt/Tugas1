@@ -1,0 +1,3 @@
+PASS: All rows and column values in 9 academic tables preserved.
+PASS: Existing user defaults to viewer and active.
+PASS: Upgrade installer completed migrate, npm build, view cache and 42 feature tests.

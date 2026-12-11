@@ -11,4 +11,8 @@
 ] as $menu)
 <a href="{{ route($menu['route']) }}" @if(request()->routeIs($menu['match'])) aria-current="page" @endif><span aria-hidden="true">{{ $menu['icon'] }}</span> {{ $menu['label'] }}</a>
 @endforeach
+
+@can('manage-users')<a href="{{ route('admin.users.index') }}" @if(request()->routeIs('admin.users.*')) aria-current="page" @endif>♙ Pengguna</a>
+@endcan
+
 </nav><div class="sidebar-bottom"><div class="sidebar-note">Satu tempat untuk<br><strong>data akademik yang rapi.</strong></div><a href="{{ route('campus.home') }}">Campus & Laravel Explorer ↗</a><p>VoltAcademic · Workspace lokal</p></div></aside>

@@ -1,0 +1,10 @@
+{
+    "recorded_at": "2026-12-11T19:12:18+07:00",
+    "php": "8.4.27",
+    "commands": {
+        "route-list.txt": 0,
+        "route-admin.txt": 0,
+        "views.txt": 0,
+        "tests.txt": 0
+    }
+}

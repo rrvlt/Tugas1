@@ -14,7 +14,7 @@ class DashboardController extends Controller
     public function index(): View
     {
         return view('dashboard', [
-            'administrator' => config('academic.administrator'),
+            'administrator' => auth()->user()->name,
             'stats' => $this->statistics(),
             'mahasiswaTerbaru' => Mahasiswa::with('programStudi')->latest('id')->limit(5)->get(),
         ]);

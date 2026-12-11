@@ -2,7 +2,7 @@
 namespace Tests\Feature;
 use App\Models\Mahasiswa;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\AcademicTestCase as TestCase;
 class MahasiswaCrudTest extends TestCase
 {
     use RefreshDatabase;

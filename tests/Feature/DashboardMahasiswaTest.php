@@ -3,7 +3,7 @@ namespace Tests\Feature;
 use App\Models\Mahasiswa;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
-use Tests\TestCase;
+use Tests\AcademicTestCase as TestCase;
 class DashboardMahasiswaTest extends TestCase
 {
     use RefreshDatabase;

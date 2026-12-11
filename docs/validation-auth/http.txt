@@ -1,0 +1,3 @@
+PASS: Real HTTP session login, redirect, authenticated dashboard and logout.
+PASS: Missing CSRF token rejected with 419 on login and logout.
+PASS: Guest request after logout redirects to login.

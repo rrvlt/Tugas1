@@ -1,10 +1,10 @@
-Recorded: 2026-11-08T19:35:03+07:00
+Recorded: 2026-12-11T19:21:44+07:00
 Command: php artisan test --compact --fail-on-risky --fail-on-warning
 Exit code: 0
 
 
-  ..................................
+  ..............................................
 
-  Tests:    34 passed (301 assertions)
-  Duration: 8.98s
+  Tests:    46 passed (571 assertions)
+  Duration: 39.73s
 

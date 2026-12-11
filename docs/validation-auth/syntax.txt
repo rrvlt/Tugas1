@@ -1,0 +1,1 @@
+PASS: php -l on 48 PHP source files.

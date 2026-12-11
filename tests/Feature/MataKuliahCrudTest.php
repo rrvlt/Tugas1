@@ -2,7 +2,7 @@
 namespace Tests\Feature;
 use App\Models\MataKuliah;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\AcademicTestCase as TestCase;
 class MataKuliahCrudTest extends TestCase
 {
     use RefreshDatabase;

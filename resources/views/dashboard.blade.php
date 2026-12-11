@@ -1,7 +1,10 @@
 @extends('layouts.app')
 @section('title', 'Dashboard')
 @section('content')
-<div class="page-head"><div><p class="eyebrow">ACADEMIC OVERVIEW</p><h1>Selamat datang, {{ $administrator }}.</h1><p class="muted">Pantau status mahasiswa dan kelola data akademik dari sini.</p></div><x-button :href="route('admin.mahasiswa.create')">+ Tambah mahasiswa</x-button></div>
+<div class="page-head"><div><p class="eyebrow">ACADEMIC OVERVIEW</p><h1>Selamat datang, {{ $administrator }}.</h1><p class="muted">Pantau status mahasiswa dan kelola data akademik dari sini.</p></div>
+@can('manage-academics')<x-button :href="route('admin.mahasiswa.create')">+ Tambah mahasiswa</x-button>
+@endcan
+</div>
 @include('partials.statistics')
 @if($stats['total'] > 0)
 <x-alert type="success">Data mahasiswa berhasil dimuat. Statistik mengikuti data tersimpan.</x-alert>
@@ -19,7 +22,10 @@
 @forelse($mahasiswaTerbaru as $mahasiswa)
 <tr><td>{{ $loop->iteration }}</td><td><a href="{{ route('admin.mahasiswa.show', $mahasiswa) }}">{{ $mahasiswa->nama }}</a></td><td>{{ $mahasiswa->nim }}</td><td>{{ $mahasiswa->programStudi?->nama }}</td><td><x-badge :status="$mahasiswa->status" /></td></tr>
 @empty
-<tr><td colspan="5"><x-empty-state><x-button :href="route('admin.mahasiswa.create')">+ Tambah mahasiswa</x-button></x-empty-state></td></tr>
+<tr><td colspan="5"><x-empty-state>
+@can('manage-academics')<x-button :href="route('admin.mahasiswa.create')">+ Tambah mahasiswa</x-button>
+@endcan
+</x-empty-state></td></tr>
 @endforelse
 </tbody></table></div>
 </x-panel>

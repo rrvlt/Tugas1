@@ -1,55 +1,61 @@
-# VoltAcademic · Database Engineering dengan Laravel
+# VoltAcademic — Authentication & Authorization
 
-Laravel 12 + Eloquent + Blade + Vite. Lanjutan VoltAcademic tugas 4 dengan Program Studi, Profil Mahasiswa, KRS per periode, serta Dosen–Keahlian.
+Melanjutkan paket Database Engineering: semua master data, profil, KRS dan relasi tetap tersedia. Laravel 12, PHP >= 8.2, Composer, Node >= 22.12, SQLite.
 
-## Instalasi setelah clone baru
+## Upgrade project sebelumnya (Windows)
 
-PHP >=8.2, Composer, SQLite extension, Node >=22.12 dan npm.
+1. Ekstrak ZIP ini ke folder baru, di luar repository VoltAcademic.
+2. Buka terminal di folder yang berisi `setup.php` dan `source`.
+3. Jalankan (ganti path sesuai folder project Laravel yang memiliki file `artisan`):
 
 ```powershell
-git clone --branch database-engineering https://github.com/rrvlt/Tugas1.git
-cd Tugas1
-composer install
-Copy-Item .env.example .env
-New-Item database/database.sqlite -ItemType File
-php artisan key:generate
-php artisan migrate
-npm.cmd ci
-npm.cmd run build
-php verify.php
+php setup.php --upgrade "C:\laragon\www\VoltAcademic"
+```
+
+Installer membuat cadangan `.env`, database SQLite standar, dan file yang ditimpa di folder saudara `VoltAcademic-backup-*`. Untuk MySQL/PostgreSQL atau lokasi SQLite khusus, buat backup database sendiri dahulu. Installer menjalankan migration tambahan, npm build, dan tes. APP_KEY dan data lama dipertahankan; tidak menjalankan migrate:fresh. File overlay yang namanya sama ditimpa, jadi simpan modifikasi lokal sebelum upgrade.
+
+4. Masuk ke folder project dan buat admin pertama:
+
+```powershell
+cd C:\laragon\www\VoltAcademic
+php artisan app:create-admin
 php artisan serve
 ```
 
-Clone berlaku setelah branch di-push. Copy .env, buat database dan generate key hanya untuk instalasi baru. Jangan menimpa konfigurasi/database atau mengganti APP_KEY existing. Untuk pengembangan, jalankan `npm.cmd run dev` pada terminal kedua. Buka http://127.0.0.1:8000/admin.
+Isi nama, email, dan password saat diminta. Input password tersembunyi. Minimal 12 karakter, huruf besar/kecil dan angka. **Tidak ada akun/password bawaan.** Buka http://127.0.0.1:8000/login.
 
-## Database dan demo
+5. Login sebagai Admin, buka menu **Pengguna**, buat akun Operator dan Viewer untuk praktikum.
 
-Migration menormalisasi prodi teks dari tugas 4 menjadi FK dan membuat tabel relasi. Tidak ada migrate:fresh. Untuk data contoh opsional: `php artisan db:seed --class=RelationshipDemoSeeder`.
+Jika sudah memiliki admin aktif, command menolak membuat admin lagi; gunakan menu Pengguna. Akun lama mendapatkan role viewer setelah migration. Jika email akun lama sudah ada, gunakan email berbeda untuk admin bootstrap; jangan menghapus akun/data lama.
 
-Mulai dari master Program Studi dan Mata Kuliah, kemudian tambah mahasiswa/profil/KRS. Untuk tugas mandiri, isi master Keahlian lalu Dosen. Detail Mahasiswa memfilter KRS per periode; saat mengubah periode, klik Edit dari detail periode yang benar agar checkbox sesuai. Mode ganti hanya mengubah periode terpilih; mode tambah memakai syncWithoutDetaching. Status disetujui masih latihan pivot, belum persetujuan berbasis akun.
+## Project baru
 
-## Dokumentasi dan pengujian
+Dari folder ekstraksi, jalankan `php setup.php`, lalu masuk ke folder `VoltAcademic` yang dibuat. Jalankan `php artisan app:create-admin` dan `php artisan serve`.
 
-- [Relasi, constraint, delete rules, transaction dan pemetaan modul](docs/DATABASE_ENGINEERING.md)
-- [Checklist praktikum dan screenshot](docs/UJI_DATABASE.md)
-- [Skema SQLite referensi](docs/schema-sqlite.sql)
-- [Bukti pengujian paket](docs/validation-database/tests.txt)
+## Hak akses
 
-`php verify.php` membuat hasil aktual pada docs/evidence. Tes otomatis menggunakan SQLite in-memory. Aset dibangun terpisah dengan npm run build. Dokumen tugas 4 dan bukti lamanya dipertahankan sebagai riwayat; bukti versi Database Engineering ada pada validation-database.
+| Kemampuan | Admin | Operator | Viewer |
+|---|---|---|---|
+| Dashboard, laporan, daftar dan detail akademik | Ya | Ya | Ya |
+| CRUD mahasiswa, mata kuliah, prodi, dosen, keahlian | Ya | Ya | Tidak |
+| Kelola profil, KRS, dan relasi keahlian | Ya | Ya | Tidak |
+| Buat/edit akun, peran, status dan reset password | Ya | Tidak | Tidak |
 
-## Pengumpulan
+Viewer adalah pembaca seluruh data akademik, bukan portal mahasiswa pribadi. Tidak ada registrasi publik. Akun dinonaktifkan, bukan dihapus. Admin tidak dapat menonaktifkan atau menurunkan perannya sendiri.
+
+## Verifikasi dan pengumpulan
 
 ```powershell
+php artisan migrate:status
+php artisan route:list --except-vendor
+php verify.php
+npm run build
 git status
-git branch --show-current
 git add .
-git diff --cached --stat
-git commit -m "ADD DATABASE ENGINEERING dengan laravel"
-git push -u origin database-engineering
+git commit -m "ADD AUTHENTICATION DAN AUTHORIZATION"
+git push
 ```
 
-Gunakan branch database-engineering. Jangan commit .env, database, vendor, node_modules atau backup. Setelah berhasil push, kumpulkan https://github.com/rrvlt/Tugas1/tree/database-engineering di Edlink jika repository tetap sama. Pengumpulan tidak dilakukan otomatis oleh aplikasi.
+Jika memakai branch baru, buat dengan `git switch -c authentication-authorization` sebelum commit, kemudian `git push -u origin authentication-authorization`. Jalankan git dari root repository, bukan folder ekstraksi ZIP. Kirim link repository dan branch/commit yang berisi pekerjaan ini ke Edlink. Paket ini tidak otomatis melakukan commit, push, atau pengumpulan.
 
-## Batasan
-
-Belum memiliki autentikasi/otorisasi dan ditujukan untuk praktikum lokal. Pengujian dilakukan pada Linux/PHP 8.3.6/Laravel 12.70.2/SQLite. Installer Windows dan database MySQL belum diuji di lingkungan pembuatan.
+Jangan commit `.env`, database berisi data pengguna, backup, vendor, atau node_modules. Bukti pengujian paket ada di `docs/validation-auth/`; hasil `php verify.php` lokal ada di `docs/evidence/`. Penjelasan implementasi dan skenario praktikum: `docs/AUTHENTICATION_AUTHORIZATION.md` di project.
